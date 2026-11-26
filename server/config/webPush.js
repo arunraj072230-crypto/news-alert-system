@@ -11,7 +11,7 @@ if (!publicKey || !privateKey) {
 }
 
 webpush.setVapidDetails(
-  "mailto:your-email@example.com",
+  "mailto:newsalertsystem007@gmail.com",
   publicKey,
   privateKey
 );
