@@ -95,7 +95,9 @@ async function fetchRss(category) {
         title: item.title || "",
         description: item.contentSnippet || item.content || "",
         url: item.link || "",
-        urlToImage: item.enclosure?.url || null,
+        urlToImage: item.enclosure?.url ||
+          item["media:content"]?.url ||
+           item["media:thumbnail"]?.url || null,
         publishedAt: item.isoDate || item.pubDate || null,
         content: item.content || item.contentSnippet || "",
       }));
@@ -140,6 +142,32 @@ function normalizeUrl(articleUrl) {
     return url.toString().replace(/\/$/, "");
   } catch {
     return articleUrl;
+  }
+}
+
+function isValidImageUrl(imageUrl) {
+  if (!imageUrl) return false;
+
+  try {
+    const url = new URL(imageUrl);
+
+    const blockedDomains = [
+      "slickdeals.net",
+      "asianefficiency.com",
+      "mymodernmet.com",
+      "fly4free.com",
+    ];
+
+    return (
+      url.protocol.startsWith("http") &&
+      !blockedDomains.some(
+        (domain) =>
+          url.hostname === domain ||
+          url.hostname.endsWith(`.${domain}`)
+      )
+    );
+  } catch {
+    return false;
   }
 }
 
@@ -188,7 +216,14 @@ export async function fetchNewsForCategory(category = "India") {
     }
   });
 
-  const articles = [...uniqueArticles.values()].sort(
+  const articles = [...uniqueArticles.values()]
+  .map((article) => ({
+    ...article,
+    urlToImage: isValidImageUrl(article.urlToImage)
+      ? article.urlToImage
+      : null,
+  }))
+  .sort(
     (a, b) =>
       new Date(b.publishedAt || 0).getTime() -
       new Date(a.publishedAt || 0).getTime()

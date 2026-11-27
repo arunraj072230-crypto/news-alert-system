@@ -85,3 +85,5 @@ export async function disablePushNotifications() {
 }
 
 
+console.log("VAPID key exists:", !!VAPID_PUBLIC_KEY);
+console.log("VAPID key length:", VAPID_PUBLIC_KEY?.length);
