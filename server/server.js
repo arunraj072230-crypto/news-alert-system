@@ -219,7 +219,7 @@ async function runNewsScheduler(frequency) {
 }
 
 cron.schedule(
-  "*/5 * * * *",
+  "*/2 * * * *",
   () => {
     runImmediateNewsChecks();
   },

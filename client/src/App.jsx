@@ -679,7 +679,7 @@ function App() {
                     ? "Daily at 8:00 AM IST"
                     : frequency === "hourly"
                     ? "Once every hour"
-                    : "Checked every 5 minutes"}
+                    : "Checked every 2 minutes"}
                 </p>
               </div>
 
