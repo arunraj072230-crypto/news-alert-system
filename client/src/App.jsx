@@ -732,7 +732,7 @@ function App() {
                     </button>
                   </div>
                 ) : (
-                  news.filter((article) => article.urlToImage).map((article) => (
+                  news.map((article) => (
                     <article
                       className="flex flex-col gap-4 border-b border-slate-100 pb-5 last:border-0 last:pb-0 sm:flex-row"
                       key={article.url || article.title}
